@@ -35,7 +35,7 @@
 		jsr wjs_wait_while_busy          ;;X+Y untouched - end command
 ;		jsr get_status
 
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register
 
 		jsr wait_for_idle		;X+Y untouched
@@ -57,7 +57,7 @@ nextdirentry
 		;beq skipfile			;yes
 
 		lda U2_Response_data_register   ; attribute byte
-		and #_DA_DIR			; $10
+		and #U2_DA_DIR			; $10
 		php				; zeroflag = 1 - means the entry is a file
 						; zeroflag = 0 - means the entry is a dir
 						
@@ -94,7 +94,7 @@ notdir		sta flengde,x			; store filename/dirname length
 		inc $01				;35
 		cpx #maxentries
 		bne endof
-		lda #_ABORT
+		lda #U2_ABORT
 		sta U2_Control_register
 		bne plop
 		
@@ -117,11 +117,11 @@ endof
 ;skipfile		
 ;            jsr get_status                 ; here we need to get the status - after the packet is done, if we want to !
 
-		lda #_DATA_ACC                  ; Go to next packet, if any
+		lda #U2_DATA_ACC                  ; Go to next packet, if any
 		sta U2_Control_register
 		lda U2_Status_register
-		and #_STATE
-		cmp #_STATE_COMMAND_BUSY	; check if there is any more packets to process
+		and #U2_STATE
+		cmp #U2_STATE_COMMAND_BUSY	; check if there is any more packets to process
 		beq nextdirentry
 plop
 

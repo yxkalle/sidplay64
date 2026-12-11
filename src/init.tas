@@ -730,9 +730,9 @@ numfiles = screen2+$014d
 .endc
 
 .if def_1541u2cmd * DEF_REU
-	.include "src/init-colors-1541u2cmd-reu.tas"
+	.include "init-colors-1541u2cmd-reu.tas"
 .else
-	.include "src/init-colors-normal.tas"
+	.include "init-colors-normal.tas"
 .fi
 
 moddedsidmsg
@@ -760,9 +760,9 @@ cmpnumb	.text "0123456789"
 
 
 .if DEF_SIDFX
-.include "src/sidfx_detect_init.tas"
+.include "sidfx_detect_init.tas"
 .fi
 
 .if DEF_CHAMELEON
-.include "src/chameleon_detect.tas"
+.include "chameleon_detect.tas"
 .fi

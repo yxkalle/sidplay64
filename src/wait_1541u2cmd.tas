@@ -8,8 +8,8 @@
 ;--------------------------------------------------------------
 
 -		lda U2_Status_register
-		and #_STATE
-		cmp #_STATE_COMMAND_BUSY
+		and #U2_STATE
+		cmp #U2_STATE_COMMAND_BUSY
 		beq -
 		rts
 

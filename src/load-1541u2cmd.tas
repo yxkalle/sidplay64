@@ -90,12 +90,12 @@ gotodiru2
 		lda #'*'
 		sta U2_Command_data_register
 endcd        
-		lda #_PUSH_CMD
+		lda #U2_PUSH_CMD
 		sta U2_Control_register
 
 		jsr wjs_wait_while_busy		
 
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register
 
 		jmp (wjp_dirselector)
@@ -114,9 +114,9 @@ loadfile
 ;		jsr wait_for_idle		
 ;		lda #$01
 ;		sta U2_Command_data_register		; this is already done before
-		lda #_DOS_CMD_OPEN_FILE
+		lda #U2_DOS_CMD_OPEN_FILE
 		sta U2_Command_data_register
-		lda #_FA_READ
+		lda #U2_FA_READ
 		sta U2_Command_data_register
 		ldy #$00
 		sty $d011
@@ -127,26 +127,26 @@ loadfile
 		bne -	;bne -
 		lda #'*'
 		sta U2_Command_data_register
-		lda #_PUSH_CMD
+		lda #U2_PUSH_CMD
 		sta U2_Control_register
 		jsr wjs_wait_while_busy		
 		
 		jsr get_status
 		
-		lda #_DATA_ACC                  ; Go to next packet, if any
+		lda #U2_DATA_ACC                  ; Go to next packet, if any
 		sta U2_Control_register
 
 		jsr wait_for_idle
 
 		ldy #$01
 		sty U2_Command_data_register
-		lda #_DOS_CMD_READ_DATA
+		lda #U2_DOS_CMD_READ_DATA
 		sta U2_Command_data_register
 		lda #$7e
 		sta U2_Command_data_register	;7e read $007e bytes
 		dey
 		sty U2_Command_data_register	;00
-		lda #_PUSH_CMD
+		lda #U2_PUSH_CMD
 		sta U2_Control_register
 
 ;		ldy #0
@@ -178,7 +178,7 @@ nomorechars1
 
 		jsr get_status
 		
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register     ; no need to wait for more since we know it is all in 1 packet
 
 ;code continues below here in root main source:

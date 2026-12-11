@@ -17,11 +17,11 @@ read_dir
 			sta U2_Command_data_register
 			lda #$13
 			sta U2_Command_data_register
-            lda #_PUSH_CMD
+            lda #U2_PUSH_CMD
             sta U2_Control_register
 
             jsr wait_while_busy             ; end command
-            lda #_DATA_ACC
+            lda #U2_DATA_ACC
             sta U2_Control_register
 
 			jsr wait_for_idle
@@ -30,7 +30,7 @@ read_dir
 			sta U2_Command_data_register
 			lda #$14
 			sta U2_Command_data_register
-            lda #_PUSH_CMD
+            lda #U2_PUSH_CMD
             sta U2_Control_register
 
 nextdirentry
@@ -46,11 +46,11 @@ nextdirentry
 			
 ;            jsr get_status                 ; here we need to get the status - after the packet is done, if we want to !
 
-            lda #_DATA_ACC                  ; Go to next packet, if any
+            lda #U2_DATA_ACC                  ; Go to next packet, if any
             sta U2_Control_register
             lda U2_Status_register
-            and #_STATE
-            cmp #_STATE_COMMAND_BUSY        ; check if there is any more packets to process
+            and #U2_STATE
+            cmp #U2_STATE_COMMAND_BUSY        ; check if there is any more packets to process
             beq nextdirentry
 
 			; no more dir entries
@@ -60,15 +60,15 @@ nextdirentry
 
 wait_while_busy
 -           lda U2_Status_register
-            and #_STATE
-            cmp #_STATE_COMMAND_BUSY
+            and #U2_STATE
+            cmp #U2_STATE_COMMAND_BUSY
             beq -
             rts
 
 wait_for_idle
             lda U2_Status_register
-            and #_STATE
-            cmp #_STATE_IDLE
+            and #U2_STATE
+            cmp #U2_STATE_IDLE
             bne wait_for_idle
             rts
 

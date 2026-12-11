@@ -61,7 +61,7 @@ nscrl
 
 
 text
-.enc screen
+.enc "screen"
 
 .if DEF_SIDFX
 .text " SIDFX beta version.  debug colors white=6581, red=8580.  "
@@ -168,5 +168,5 @@ text
 ;--------------------------------------------------------------
 .byte 0	;end byte for scroller
 
-.enc none
+.enc "none"
 

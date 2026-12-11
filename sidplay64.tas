@@ -31,15 +31,15 @@ def_remember_DIR = 1	; This option is only for the REU versions of 1541u2 and ie
 def_basic	= 1	; Enable BASIC sids to be runned and played.
 ;--------------------------------------------------------------
 
-.include sidplay64.cfg	;see this file for Defset's
+.include "sidplay64.cfg"	;see this file for Defset's
 
 ;--------------------------------------------------------------
 ;         Kernal Addresses and other definitions:
 ;--------------------------------------------------------------
-.include src/kernal.tas		;list of useful kernal adresses
-.include src/1541u2_defines.tas ;list of 1541u2 addressing
+.include "src/kernal.tas"		;list of useful kernal adresses
+.include "src/1541u2_defines.tas" ;list of 1541u2 addressing
 .if DEF_REU
-.include src/reu_defines.tas
+.include "src/reu_defines.tas"
 .fi
 
 ;--------------------------------------------------------------
@@ -234,7 +234,7 @@ tunesystem	.byte 1              ;00 = unknown  bits 1,0  byte $00
 .if def_1541u2cmd
 wait_for_idle
 -		lda U2_Status_register
-		and #_STATE
+		and #U2_STATE
 		bne -
 		rts
 get_status	lda #<txterror1
@@ -330,26 +330,26 @@ endstacker
 ;--------------------------------------------------------------
 ;Sidplay64 is started with a call to $c000  on startup:
 .if def_colorselect
-.include src/init.tas
+.include "src/init.tas"
 .else
-.include src/init2.tas	;just for testing new colors
+.include "src/init2.tas"	;just for testing new colors
 .fi
-.include src/devicecheck.tas
-.include src/joyport1.tas
+.include "src/devicecheck.tas"
+.include "src/joyport1.tas"
 ;.include src/joyport2.tas
 .if DEF_REU
 reu_detection
-.include src/reu_detect.tas
+.include "src/reu_detect.tas"
 .fi
 
 
 .align $0100
 attract_mode
 .if def_attractmode = 1
-.include src/attract_mode2.tas
+.include "src/attract_mode2.tas"
 .fi
 .if def_attractmode = 2
-.include src/irq-attract-mode.tas
+.include "src/irq-attract-mode.tas"
 .fi
 
 ;--------------------------------------------------------------
@@ -547,14 +547,14 @@ clrmsg2		sta (dzp),y
 .if def_reu
 
   .if def_1541u2cmd
-		.include src/reu-dir-1541u2cmd.tas
+		.include "src/reu-dir-1541u2cmd.tas"
 		;ends with zp$01=34
   .else
       .if def_iec
-	    	.include src/reu-dir-iec.tas		;iec, ide64 ++
+	    	.include "src/reu-dir-iec.tas"		;iec, ide64 ++
 	    	;ends with zp$01=36
       .else		
-	    	.include src/reu-dir-read1.tas		;serial 1541 ++
+	    	.include "src/reu-dir-read1.tas"		;serial 1541 ++
 	    	;ends with zp$01=36
       .fi		
   .fi
@@ -564,14 +564,14 @@ clrmsg2		sta (dzp),y
 
 
   .if def_1541u2cmd
-		.include src/dir-1541u2cmd.tas		
+		.include "src/dir-1541u2cmd.tas"		
 		;ends with zp$01=35
   .else
       .if def_iec
-	    	.include src/dir-iec.tas		;iec, ide64 ++
+	    	.include "src/dir-iec.tas"		;iec, ide64 ++
 	    	;ends with zp$01=36
       .else		
-	    	.include src/dir-read1.tas		;serial 1541 ++
+	    	.include "src/dir-read1.tas"		;serial 1541 ++
 	    	;ends with zp$01=36
       .fi		
   .fi
@@ -1073,15 +1073,15 @@ fixdc0e		lda #%01010001
 load
 .if DEF_REU
   .if def_1541u2cmd
-  .include src/reu-load-1541u2cmd.tas
+  .include "src/reu-load-1541u2cmd.tas"
   .else
-  .include src/reu-load-iec-serial.tas
+  .include "src/reu-load-iec-serial.tas"
   .fi
 .else
   .if def_1541u2cmd
-  .include src/load-1541u2cmd.tas
+  .include "src/load-1541u2cmd.tas"
   .else
-  .include src/load-iec-serial.tas
+  .include "src/load-iec-serial.tas"
   .fi
 .fi ;DEF_REU
 
@@ -1243,7 +1243,7 @@ adjust2		lda screenpos
 
 		ldx #$01
 		stx U2_Command_data_register
-		lda #_DOS_CMD_READ_DATA
+		lda #U2_DOS_CMD_READ_DATA
 		sta U2_Command_data_register
 		tya
 		;lda #$ff
@@ -1278,11 +1278,11 @@ nomorechars2
 
 		jsr get_status
 
-		lda #_DATA_ACC                  ; Go to next packet, if any
+		lda #U2_DATA_ACC                  ; Go to next packet, if any
 		sta U2_Control_register
 		lda U2_Status_register
-		and #_STATE
-		cmp #_STATE_COMMAND_BUSY        ; check if there is any more packets to process
+		and #U2_STATE
+		cmp #U2_STATE_COMMAND_BUSY        ; check if there is any more packets to process
 		beq nextpacket2
 		
 ;ldzp = endAdrLo and now contains the end load adress.
@@ -1313,7 +1313,7 @@ nopanic		jsr ROM_load		;Returns X = endadr lo
 ;IOmessages can be disabled to gain memory:
 .if IOMessages
 		php
-.include src/iec_errorchannel.tas
+.include "src/iec_errorchannel.tas"
 		plp
 		bcc errormsg
 		jmp (wjp_fileselect)
@@ -1379,22 +1379,22 @@ errormsg	sei			;sei only present in versions using kernal loader calls
 ;--------------------------------------------------------------
 ;----------- 0314/0315 & FFFE/FFFF IRQ ------------------------
 ;--------------------------------------------------------------
-.include src/irq.tas
+.include "src/irq.tas"
 ;--------------------------------------------------------------
 
 resetCia
 ;IMPORTANT Must not use Y register here:
 ;Y must fall through untouched
-.include src/cia_reset3.tas		;called via stack jmp/jsr table
+.include "src/cia_reset3.tas"		;called via stack jmp/jsr table
 
 .if def_1541u2cmd
 wait_while_busy
-.include src/wait_1541u2cmd.tas		;called via stack jmp/jsr table
+.include "src/wait_1541u2cmd.tas"		;called via stack jmp/jsr table
 .fi
 
 .if DEF_REU
 execute_reu_command
-.include src/reu_io.tas			;called via stack jmp/jsr table
+.include "src/reu_io.tas"			;called via stack jmp/jsr table
 .fi
 
 
@@ -1427,7 +1427,7 @@ check_addfile_entry
 		;.include src/reu-dir-1541u2cmd-addfilentry.tas	;nothing yet - cmd interface doesnt return filesize
 	.fi
 	.if def_iec
-    		.include src/reu-dir-iec-addfileentry.tas	;iec, cmd, ide64 ++
+    		.include "src/reu-dir-iec-addfileentry.tas"	;iec, cmd, ide64 ++
 	.else		
     		;.include 					;serial 1541 + clones - nothing here yet
 	.fi		
@@ -1465,7 +1465,7 @@ flengde
 static_code_start
 
 doheaderstuff
-.include src/doheaderstuff.tas
+.include "src/doheaderstuff.tas"
 
 printhexnum	jsr gethexnum
 		sta (gzp),y
@@ -1500,17 +1500,17 @@ u2_start_panic_load
 		bpl -
 		jmp panic_load_u2
 getpanic	
-.include src/reu_1541u2cmd_panic.tas
+.include "src/reu_1541u2cmd_panic.tas"
 getpanicend
 .fi
 
 	
 dotunenumbers
-.include src/dotunenumbers.tas
+.include "src/dotunenumbers.tas"
 convert_letter
 
 .if DEF_REU*DEF_1541u2cmd
-.include src/reu_1541u2cmd_convertletter.tas	;1541u2 only
+.include "src/reu_1541u2cmd_convertletter.tas"	;1541u2 only
 
 u2_prepare_dirscreen_zp
 		lda #<dirscreen		;ZP pointer to write to screen
@@ -1529,7 +1529,7 @@ u2_print_maxfile
 
 
 .else
-.include src/convertletter.tas	;convert pc letter, signs, underscore to c64
+.include "src/convertletter.tas"	;convert pc letter, signs, underscore to c64
 .fi
 
 .if !DEF_REU
@@ -1620,22 +1620,22 @@ normal_fileinfo
 ;--------- without REU :---------------------------------------
   .if def_1541u2cmd
 check_addfile_entry
-  .include src/dir-1541u2cmd-addfileentry.tas  
+  .include "src/dir-1541u2cmd-addfileentry.tas"  
   .fi
   .if def_iec
 check_addfile_entry
-  .include src/dir-iec-addfileentry.tas
+  .include "src/dir-iec-addfileentry.tas"
 iec_dir_sort
-  .include src/iec_dir_sort.tas
+  .include "src/iec_dir_sort.tas"
   .fi
   .if def_iec + def_1541u2cmd
 iec_fileinfo
-  .include src/iec_fileinfo.tas		;used by src/displayfiles.tas
+  .include "src/iec_fileinfo.tas"		;used by src/displayfiles.tas
   .fi
 .fi ;DEF_REU
 ;--------------------------------------------------------------
 .if def_iec
-.include src/check_disk_images.tas
+.include "src/check_disk_images.tas"
 dir_txt
 .text "rid "	;DIR - used in src/dir-iec.tas
   .if def_1541u_long
@@ -1704,5 +1704,5 @@ maxentries = (lastpos-dirpos)/16 ;=168 files
 
 .if def_attractmode=2
 * = $e800
-.include src/sprites_attractmode.tas
+.include "src/sprites_attractmode.tas"
 .fi

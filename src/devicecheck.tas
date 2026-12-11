@@ -46,19 +46,19 @@ msgpos		= $0400+4+(40*6)
 u2ison  
 		; try aborting current command if there is any
 wait_abort_idle
-		LDA #_DATA_ACC | _ABORT
+		LDA #U2_DATA_ACC | U2_ABORT
 		STA U2_Control_register
 		LDA U2_Status_register
-		AND #_STATE
+		AND #U2_STATE
 		BNE wait_abort_idle
 wait_for_idle_or_not_abort_pending
 
-		LDA #_DATA_ACC
+		LDA #U2_DATA_ACC
 		STA U2_Control_register
 		LDA U2_Status_register
 		AND #$34
 		BNE wait_for_idle_or_not_abort_pending
-		LDA #_CLR_ERR
+		LDA #U2_CLR_ERR
 		STA U2_Control_register
 		
 		; Identify U2 DOS
@@ -66,7 +66,7 @@ wait_for_idle_or_not_abort_pending
 		sta U2_Command_data_register
 		lda #$01
 		sta U2_Command_data_register
-		lda #_PUSH_CMD
+		lda #U2_PUSH_CMD
 		sta U2_Control_register
 
 		jsr wait_while_busy			;routine in main
@@ -95,7 +95,7 @@ wait_for_idle_or_not_abort_pending
 +		lda #$0d
 		jsr $ffd2 		
 outstatus			
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register
 		rts
 .else
@@ -305,12 +305,12 @@ devmsg		.byte $1e,$08,$93,$99
 		.text "-1541u2-cmd"
         .fi
 		.text " v"
-		.include "src/version.tas"
+		.include "version.tas"
 		.byte $0d
 		;.text "beta "	;enable beta when in develop mode
 		.text "build "
 		.if def_currentdate
-		.binary timedate.clk	;created by batch echo in root dir
+		.binary "../timedate.clk"	;created by batch echo in root dir
 		.else
 		.text"15.01.2015 22:14"
 		.fi
@@ -324,7 +324,7 @@ u2msg
 .else
 		.byte $0d,$0d,$1e
 		.text "press ",$12,"f1",$92,"/",$12,"f2",$92," to select device.",$0d
-		.byte $12,"return",$92," to continue.",$0d,0
+		.text $12,"return",$92," to continue.",$0d,0
 .fi		
 
 ;--------------------------------------------------------------		u2msgu2msg

@@ -101,10 +101,10 @@ gotodiru2
 		lda #'*'
 		sta U2_Command_data_register
 endcd						;jmp from above
-		lda #_PUSH_CMD
+		lda #U2_PUSH_CMD
 		sta U2_Control_register
 		jsr wjs_wait_while_busy		
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register
 		jmp (wjp_dirselector)		;calls ciaReset and zp$01=36
 
@@ -125,7 +125,7 @@ loadfile
 ;		jsr wait_for_idle		
 ;		lda #$01
 ;		sta U2_Command_data_register		; this is already done before
-		ldy #_DOS_CMD_OPEN_FILE			;_DOS_CMD_OPEN_FILE	= $02
+		ldy #U2_DOS_CMD_OPEN_FILE			;_DOS_CMD_OPEN_FILE	= $02
 		sty U2_Command_data_register
 		;lda #_FA_READ				;_FA_READ		= $01
 		dey					;$01
@@ -140,26 +140,26 @@ loadfile
 		bne -	;bne -
 		lda #'*'
 		sta U2_Command_data_register
-		lda #_PUSH_CMD				;_PUSH_CMD	= $01
+		lda #U2_PUSH_CMD				;_PUSH_CMD	= $01
 		sta U2_Control_register
 		jsr wjs_wait_while_busy		
 		
 		jsr get_status				;AY=used, X=unused, uses zp to display text
 		
-		lda #_DATA_ACC                  	;_DATA_ACC	= $02  Go to next packet, if any
+		lda #U2_DATA_ACC                  	;_DATA_ACC	= $02  Go to next packet, if any
 		sta U2_Control_register
 
 		jsr wait_for_idle			;A=used
 
 		ldy #$01
 		sty U2_Command_data_register
-		lda #_DOS_CMD_READ_DATA			;_DOS_CMD_READ_DATA	= $04
+		lda #U2_DOS_CMD_READ_DATA			;_DOS_CMD_READ_DATA	= $04
 		sta U2_Command_data_register
 		lda #$7e
 		sta U2_Command_data_register	;7e read $007e bytes
 		dey
 		sty U2_Command_data_register	;00
-		lda #_PUSH_CMD				;_PUSH_CMD = $01
+		lda #U2_PUSH_CMD				;_PUSH_CMD = $01
 		sta U2_Control_register
 
 ;		ldy #0
@@ -191,7 +191,7 @@ nomorechars1
 
 		jsr get_status			;uses zp to display text
 		
-		lda #_DATA_ACC
+		lda #U2_DATA_ACC
 		sta U2_Control_register     ; no need to wait for more since we know it is all in 1 packet
 
 ;code continues below here in root main source:

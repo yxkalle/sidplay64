@@ -191,9 +191,9 @@ setup_colors
 
 
 .if def_1541u2cmd * DEF_REU
-.include src/test-colors-1541u2cmd-reu.tas
+.include "test-colors-1541u2cmd-reu.tas"
 .else
-.include src/test-colors-normal.tas
+.include "test-colors-normal.tas"
 .fi
 
 .comment

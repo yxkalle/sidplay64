@@ -17,8 +17,8 @@ nextpacket3	lda #$35
 		sta $01
 
 -		lda U2_Status_register
-		and #_STATE
-		cmp #_STATE_COMMAND_BUSY
+		and #U2_STATE
+		cmp #U2_STATE_COMMAND_BUSY
 		beq -
 		
 		;jsr wjs_wait_while_busy
@@ -41,11 +41,11 @@ nomorechars3
 
 		jsr get_status
 
-		lda #_DATA_ACC                  ; Go to next packet, if any
+		lda #U2_DATA_ACC                  ; Go to next packet, if any
 		sta U2_Control_register
 		lda U2_Status_register
-		and #_STATE
-		cmp #_STATE_COMMAND_BUSY        ; check if there is any more packets to process
+		and #U2_STATE
+		cmp #U2_STATE_COMMAND_BUSY        ; check if there is any more packets to process
 		beq nextpacket3
 		lda #$36			; Sids requires c64 rom to be on.
 		sta $01
